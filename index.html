@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Eco de la Independencia | Videojuego de voz</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <section id="startScreen" class="screen active">
+      <div class="hero-card">
+        <img src="assets/sprites/microphone.png" class="logo-pixel" alt="Micrófono pixel art" />
+        <p class="kicker">Videojuego con reconocimiento de voz</p>
+        <h1>ECO DE LA INDEPENDENCIA</h1>
+        <h2>Voz de la Libertad</h2>
+        <p class="story">Inspirado en los mensajes patriotas difundidos durante la Independencia del Perú. El jugador debe recuperar proclamas, hablar al micrófono y vencer al enemigo “Rumor Oscuro”, que distorsiona la memoria histórica.</p>
+        <div class="integrantes">
+          <strong>Tipo:</strong> Individual<br>
+          <strong>Integrante / Sustentante:</strong> Christian Heredia<br>
+          <strong>Plataforma:</strong> JavaScript + HTML5 Canvas<br>
+          <strong>Autor de calidad seleccionado:</strong> W. Edwards Deming
+        </div>
+        <div class="dni-panel">
+          <label for="dniInput">DNI del jugador</label>
+          <input id="dniInput" type="text" maxlength="8" placeholder="Ejemplo: 12345678" value="12345678" />
+          <label for="genderSelect">Género asociado al DNI</label>
+          <select id="genderSelect">
+            <option value="H">H - Hombre</option>
+            <option value="M">M - Mujer</option>
+          </select>
+          <button id="lookupBtn" class="secondary">Validar DNI demo</button>
+        </div>
+        <div class="actions">
+          <button id="startBtn">Iniciar misión</button>
+          <button id="helpBtn" class="secondary">Cómo se juega</button>
+        </div>
+        <p class="note">Nota técnica: el número de DNI no codifica el sexo. Para la demostración presencial, el juego usa una tabla local de prueba y permite registrar H/M asociado al DNI ingresado.</p>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="screen">
+      <header class="hud">
+        <div><strong>DNI:</strong> <span id="dniHud">---</span></div>
+        <div><strong>Género:</strong> <span id="genderHud">---</span></div>
+        <div><strong>Puntaje:</strong> <span id="scoreHud">0</span></div>
+        <div><strong>Vidas:</strong> <span id="lifeHud">3</span></div>
+        <button id="musicBtn" class="tiny">Música</button>
+      </header>
+      <main class="game-wrap">
+        <canvas id="gameCanvas" width="960" height="540" aria-label="Escenario del juego"></canvas>
+        <aside class="voice-panel">
+          <h3>Panel de voz</h3>
+          <p>Presiona “Escuchar”, habla una frase y el personaje repetirá lo hablado con una voz ajustada según H/M.</p>
+          <button id="listenBtn">🎙 Escuchar</button>
+          <button id="repeatBtn" class="secondary">Repetir último eco</button>
+          <div class="manual-test">
+            <input id="manualText" type="text" placeholder="Texto para prueba si no hay micrófono" />
+            <button id="manualBtn" class="secondary">Probar texto</button>
+          </div>
+          <div class="transcript-box">
+            <span class="small-title">Última frase</span>
+            <p id="transcript">Aún no se registró voz.</p>
+          </div>
+          <div class="mission-box">
+            <span class="small-title">Misión</span>
+            <p>Recolecta 3 pergaminos y di una proclama. Usa flechas o WASD. Evita al Rumor Oscuro.</p>
+          </div>
+        </aside>
+      </main>
+    </section>
+
+    <section id="helpModal" class="modal hidden">
+      <div class="modal-card">
+        <h2>Cómo se juega</h2>
+        <p>1. Ingresa DNI y género H/M para la validación de demostración.<br>2. Muévete con WASD o flechas.<br>3. Recolecta pergaminos históricos.<br>4. Pulsa “Escuchar”, habla y espera que el juego repita tu frase.<br>5. Cada eco de voz aturde al enemigo y activa partículas.</p>
+        <button id="closeHelp">Entendido</button>
+      </div>
+    </section>
+  </div>
+  <script src="js/game.js"></script>
+</body>
+</html>
